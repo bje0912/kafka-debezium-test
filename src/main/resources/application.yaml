@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: kafka-debezium-test
+  kafka:
+    consumer:
+      group-id: kafka-debezium-test-cdc-consumer
+      auto-offset-reset: earliest
   datasource:
     url: jdbc:mysql://localhost:3306/testdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     username: appuser
@@ -22,3 +26,9 @@ springdoc:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+
+# kafka listener 설정 값 추가
+app:
+  kafka:
+    customer-cdc:
+      topic: mysql-server.testdb.customers
